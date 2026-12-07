@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>상생 VOC Talk | 상생EHS그룹</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182b25;
+      --muted: #4c645b;
+      --line: #dde8e1;
+      --background: #f4f7f5;
+      --green: #14644d;
+      --green-hover: #0b503d;
+      --mint-ink: #144337;
+      --mint: #dff5ea;
+      --surface: #fff;
+      --radius: 18px;
+      font-family: "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+      font-size: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--background); color: var(--ink); line-height: 1.55; }
+    body:has(dialog[open]) { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #248267; outline-offset: 3px; }
+    h1, h2, h3, p { margin: 0; }
+
+    .container { width: min(1184px, calc(100% - 56px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 3; top: 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .topbar-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-mark {
+      position: relative;
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+    .brand-mark::before {
+      content: "";
+      position: absolute;
+      inset: 11px 9px 12px;
+      background: #e6fff2;
+      border-radius: 6px 6px 6px 2px;
+      box-shadow: -2px 3px 0 -1px #e6fff2;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      top: 18px;
+      left: 14px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 5px 0 var(--green), 10px 0 var(--green);
+    }
+    .brand strong { display: block; font-size: 16px; letter-spacing: -.035em; line-height: 1.25; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.25; }
+    .view-switch { display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 11px; background: var(--background); }
+    .view-switch button {
+      padding: 7px 13px;
+      min-height: 36px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .view-switch button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--green);
+      box-shadow: 0 1px 3px #163d2522;
+    }
+    .view-switch button[aria-pressed="false"]:hover { background: #e8f2ec; }
+
+    main.container { padding: 28px 0 50px; }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: 248px;
+      padding: 35px 46px 39px;
+      border-radius: 22px;
+      background: linear-gradient(110deg, #0c3227 0%, #104638 66%, #16614d 100%);
+      color: #fff;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-kicker { color: #bce9d5; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
+    .hero h1 { margin-top: 5px; font-size: clamp(36px, 5vw, 58px); font-weight: 800; letter-spacing: -.065em; line-height: 1.14; }
+    .hero-tagline { margin-top: 10px; color: #e3f7ee; font-size: clamp(16px, 2vw, 22px); font-weight: 550; }
+    .hero .button { margin-top: 22px; }
+    .hero :focus-visible { outline-color: #b9f5d8; }
+
+    .hero-art { position: absolute; width: 440px; height: 270px; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .orbit { position: absolute; border: 1px solid #b7f3d641; border-radius: 50%; }
+    .orbit-outer { width: 390px; height: 318px; right: 8px; top: -24px; transform: rotate(-25deg); }
+    .orbit-inner { width: 316px; height: 246px; right: 41px; top: 12px; transform: rotate(-25deg); }
+    .art-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #c7fadb; }
+    .art-dot-top { top: 49px; left: 92px; opacity: .7; }
+    .art-dot-end { right: 35px; bottom: 82px; opacity: .85; }
+    .art-dot-bottom { bottom: 33px; left: 111px; width: 4px; height: 4px; opacity: .66; }
+    .art-bubble { position: absolute; display: grid; place-content: center; }
+    .art-bubble::after { content: ""; position: absolute; width: 25px; height: 25px; bottom: -7px; transform: rotate(45deg); border-radius: 5px; background: inherit; }
+    .art-reply {
+      top: 49px;
+      right: 64px;
+      width: 153px;
+      height: 97px;
+      border: 1px solid #a1e8cb85;
+      border-radius: 25px;
+      background: #347c65;
+      transform: rotate(11deg);
+    }
+    .art-reply::after { right: 23px; }
+    .art-reply span { width: 70px; height: 6px; border-radius: 6px; background: #a5e4ca; }
+    .art-reply span + span { width: 48px; margin-top: 10px; opacity: .72; }
+    .art-message {
+      top: 108px;
+      right: 154px;
+      width: 162px;
+      height: 101px;
+      border-radius: 26px;
+      background: linear-gradient(150deg, #d3fae6, #96e5bd);
+      transform: rotate(-10deg);
+      box-shadow: 0 14px 30px #082a2270, inset 0 1px #e1ffee;
+    }
+    .art-message::after { left: 24px; background: #aeedcd; }
+    .art-message span { width: 10px; height: 10px; border-radius: 50%; background: #28604b; box-shadow: 19px 0 #28604b, -19px 0 #28604b; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 8px 15px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .button:hover { background: var(--green-hover); }
+    .button.mint { background: #c8f4dc; color: #123b2d; }
+    .button.mint:hover { background: #e2fbee; }
+    .button.secondary { border-color: #cfded6; background: #fff; color: var(--ink); }
+    .button.secondary:hover { background: #f0f7f3; }
+    .button.small { min-height: 33px; padding: 5px 9px; font-size: 12px; }
+    .plus { position: relative; width: 13px; height: 13px; }
+    .plus::before, .plus::after { position: absolute; inset: 6px 0 auto; height: 1.5px; background: currentColor; content: ""; }
+    .plus::after { transform: rotate(90deg); }
+
+    .demo-notice {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 13px;
+      border: 1px solid #d7e9de;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #eaf4ee;
+      color: #34574a;
+      font-size: 13px;
+    }
+    .demo-notice strong { flex-shrink: 0; color: #155641; }
+    .section-top { display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
+    .section-top h2, .panel h2 { font-size: 21px; font-weight: 750; letter-spacing: -.045em; line-height: 1.4; }
+    .section-top p, .panel-desc { color: var(--muted); font-size: 13px; }
+
+    .stats { margin-top: 26px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 11px; }
+    .stat {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 6px 8px;
+      min-width: 0;
+      padding: 15px 17px 14px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+    .stat-label { color: #364e44; font-size: 13px; font-weight: 650; }
+    .stat strong { margin-right: 4px; font-size: 32px; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .stat small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .stat .stat-detail { grid-column: 1 / -1; justify-self: start; }
+    .stat-icon { grid-row: span 2; display: grid; place-items: center; position: relative; width: 36px; height: 36px; border-radius: 10px; background: #e7f1fc; color: #335e8c; }
+    .stat-icon i { display: block; position: relative; width: 14px; height: 14px; }
+    .stat-icon.inbox i { border: 1.6px solid currentColor; border-radius: 4px; }
+    .stat-icon.inbox i::after { content: ""; position: absolute; width: 5px; height: 5px; top: 1px; left: 3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+    .stat-icon.clock { background: #f9efd9; color: #875619; }
+    .stat-icon.clock i { border: 1.6px solid currentColor; border-radius: 50%; }
+    .stat-icon.clock i::after { content: ""; position: absolute; width: 3px; height: 4px; top: 2px; left: 5px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; }
+    .stat-icon.check { background: #dff4e8; color: #1b654d; }
+    .stat-icon.check i { width: 11px; height: 6px; border: solid currentColor; border-width: 0 0 1.8px 1.8px; transform: translateY(-1px) rotate(-45deg); }
+    .stat-icon.total { background: #ebefed; color: #4a6358; }
+    .stat-icon.total i { width: 13px; height: 14px; border: solid currentColor; border-width: 0 0 1.5px 1.5px; border-radius: 0 0 0 2px; }
+    .stat-icon.total i::after { content: ""; position: absolute; width: 2px; height: 5px; bottom: 2px; left: 3px; border-radius: 1px; background: currentColor; box-shadow: 3px -2px currentColor, 6px -4px currentColor; }
+
+    .work-area { margin-top: 22px; scroll-margin-top: 90px; }
+    .member-layout { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+    .panel { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .panel-head { padding: 17px 19px 14px; }
+    .panel-desc { margin-top: 4px; }
+    .filters { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    select, input, textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #cddcd3;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    select { padding-right: 21px; }
+    textarea { display: block; min-height: 120px; resize: vertical; }
+    .filters select { width: auto; min-height: 33px; padding: 5px 7px; font-size: 12px; }
+    input::placeholder, textarea::placeholder { color: #5d756a; opacity: 1; }
+    label { color: #31473d; font-size: 13px; font-weight: 700; }
+    label > :is(input, select, textarea) { margin-top: 6px; font-weight: 400; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th, td { padding: 11px 13px; border-top: 1px solid #e8eeea; }
+    th { background: #f3f7f4; color: #425a4e; font-size: 12px; font-weight: 700; }
+    .status-table th:first-child, .status-table td:first-child { padding-left: 19px; }
+    .status-table th:last-child, .status-table td:last-child { padding-right: 19px; }
+    th:not(:first-child), td:not(:first-child) { white-space: nowrap; }
+    .status-table td:first-child { font-weight: 600; overflow-wrap: anywhere; }
+    .table-wrap:last-child { border-bottom-left-radius: inherit; border-bottom-right-radius: inherit; }
+    .date { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .status::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status.received { color: #285684; background: #e9f2fc; }
+    .status.reviewing { color: #805016; background: #fbf0d9; }
+    .status.answered { color: #145e47; background: #dff5e9; }
+    .empty { color: var(--muted); text-align: center; padding: 26px; }
+
+    .lookup { padding: 17px 19px 19px; }
+    .lookup form { display: grid; gap: 12px; margin-top: 15px; }
+    .lookup-result:not(:empty) { margin-top: 14px; padding: 12px; border: 1px solid #dceae2; border-radius: 9px; background: #f4f8f6; font-size: 14px; }
+    .lookup-result .status { margin-bottom: 6px; }
+    .lookup-result p + p { margin-top: 5px; }
+    .lookup-error { color: #8a341f; }
+    .message-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .monthly { margin-top: 16px; }
+    .monthly th, .monthly td { text-align: right; font-variant-numeric: tabular-nums; }
+    .monthly th:first-child, .monthly td:first-child { padding-left: 19px; text-align: left; }
+    .monthly th:last-child, .monthly td:last-child { padding-right: 19px; }
+    .monthly .table-wrap { border-bottom-right-radius: var(--radius); border-bottom-left-radius: var(--radius); }
+
+    dialog {
+      width: min(500px, calc(100% - 28px));
+      max-height: calc(100% - 40px);
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 18px 80px #12261e45;
+    }
+    dialog::backdrop { background: #142b24a3; }
+    dialog h2 { font-size: 23px; letter-spacing: -.045em; padding-right: 30px; }
+    .dialog-close { position: absolute; top: 15px; right: 15px; width: 36px; height: 36px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); font-size: 24px; line-height: 1; }
+    .dialog-close:hover { background: var(--background); }
+    .dialog-form { display: grid; gap: 14px; margin-top: 16px; }
+    .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .hint { color: var(--muted); font-size: 13px; }
+    .receipt-code { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 11px 0; }
+    .receipt-code input { font-family: ui-monospace, "Consolas", monospace; font-size: 15px; letter-spacing: .02em; }
+    .receipt { margin-top: 13px; }
+    .receipt .dialog-actions { margin-top: 14px; }
+    .record-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-top: 10px; }
+    .record-body { display: grid; gap: 5px; margin: 14px 0; }
+    .record-body h3 { font-size: 14px; }
+    .record-body .message-text { padding: 12px; border: 1px solid #e2ece6; border-radius: 8px; background: #f5f8f6; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+    @media (max-width: 900px) {
+      .member-layout { grid-template-columns: minmax(0, 1.8fr) minmax(230px, 1fr); gap: 12px; }
+      .hero-art { right: -65px; transform: translateY(-50%) scale(.85); }
+      .stat { padding-inline: 12px; }
+    }
+
+    @media (max-width: 700px) {
+      .container { width: calc(100% - 32px); }
+      .topbar-inner { min-height: 63px; }
+      main.container { padding-top: 17px; }
+      .hero { padding: 24px; min-height: 218px; border-radius: 16px; }
+      .hero-art { right: -140px; transform: translateY(-50%) scale(.7); opacity: .68; }
+      .work-area { scroll-margin-top: 78px; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .member-layout { grid-template-columns: minmax(0, 1fr); }
+      .lookup { grid-row: 1; }
+      .lookup form { grid-template-columns: minmax(0, 1fr) minmax(90px, auto); align-items: end; gap: 8px; }
+    }
+
+    @media (max-width: 460px) {
+      .topbar-inner { gap: 8px; }
+      .brand { gap: 7px; }
+      .brand strong { font-size: 14px; }
+      .brand small { font-size: 10px; }
+      .brand-mark { width: 31px; height: 31px; border-radius: 9px; }
+      .brand-mark::before { inset: 8px 7px 9px; }
+      .brand-mark::after { left: 10px; top: 14px; box-shadow: 4px 0 var(--green), 8px 0 var(--green); }
+      .view-switch button { padding-inline: 7px; font-size: 12px; }
+      .hero-art { right: -191px; opacity: .32; }
+      .hero-tagline { font-size: 16px; }
+      .hero { padding-inline: 20px; min-height: 208px; }
+      .stat { padding: 12px; }
+      .stat-icon { width: 29px; height: 29px; border-radius: 7px; }
+      .stat small { font-size: 11px; }
+      .panel-head, .lookup { padding-inline: 13px; }
+      .status-table th:first-child, .status-table td:first-child, .monthly th:first-child, .monthly td:first-child { padding-left: 13px; }
+      .status-table th:last-child, .status-table td:last-child, .monthly th:last-child, .monthly td:last-child { padding-right: 13px; }
+      td, th { padding-inline: 7px; }
+      td { font-size: 13px; }
+      dialog { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div><strong>상생 VOC Talk</strong><small>상생EHS그룹</small></div>
+      </div>
+      <nav class="view-switch" aria-label="시연 화면 전환">
+        <button id="member-view" type="button" aria-controls="member-area" aria-pressed="true">그룹원 화면</button>
+        <button id="leader-view" type="button" aria-controls="leader-area" aria-pressed="false">그룹장 시연</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="site-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">월간 의견함</p>
+        <h1 id="site-title">상생 VOC Talk</h1>
+        <p class="hero-tagline">그룹장이 직접, 빠르게 답합니다</p>
+        <button id="open-compose" type="button" class="button mint"><span class="plus" aria-hidden="true"></span>의견 남기기</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="orbit orbit-outer"></span>
+        <span class="orbit orbit-inner"></span>
+        <span class="art-dot art-dot-top"></span>
+        <span class="art-dot art-dot-end"></span>
+        <span class="art-dot art-dot-bottom"></span>
+        <div class="art-bubble art-reply"><span></span><span></span></div>
+        <div class="art-bubble art-message"><span></span></div>
+      </div>
+    </section>
+
+    <p class="demo-notice">
+      <strong>시연판</strong>
+      <span>가상 의견만 입력해 주세요. 새로고침하면 입력한 의견과 답변이 초기화됩니다.</span>
+    </p>
+    <noscript><p class="demo-notice">시연 기능을 이용하려면 브라우저에서 JavaScript를 허용해 주세요.</p></noscript>
+
+    <section class="stats" aria-labelledby="stats-title">
+      <div class="section-top">
+        <h2 id="stats-title">처리 현황</h2>
+        <p id="current-month"></p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <p class="stat-label">이번 달 접수</p>
+          <span class="stat-icon inbox" aria-hidden="true"><i></i></span>
+          <p><strong id="stat-received">0</strong><small>건</small></p>
+          <small class="stat-detail">접수일 기준</small>
+        </div>
+        <div class="stat">
+          <p class="stat-label">답변중</p>
+          <span class="stat-icon clock" aria-hidden="true"><i></i></span>
+          <p><strong id="stat-reviewing">0</strong><small>건</small></p>
+          <small class="stat-detail">전체 기간</small>
+        </div>
+        <div class="stat">
+          <p class="stat-label">이번 달 답변완료</p>
+          <span class="stat-icon check" aria-hidden="true"><i></i></span>
+          <p><strong id="stat-answered">0</strong><small>건</small></p>
+          <small class="stat-detail">답변완료일 기준</small>
+        </div>
+        <div class="stat">
+          <p class="stat-label">누적 접수</p>
+          <span class="stat-icon total" aria-hidden="true"><i></i></span>
+          <p><strong id="stat-total">0</strong><small>건</small></p>
+          <small class="stat-detail">누적 답변완료 <span id="stat-total-answered">0</span>건</small>
+        </div>
+      </div>
+    </section>
+
+    <div class="work-area member-layout" id="member-area">
+      <section class="panel" aria-labelledby="member-list-title">
+        <div class="panel-head">
+          <div class="section-top">
+            <h2 id="member-list-title" tabindex="-1">의견 목록</h2>
+            <div class="filters">
+              <label class="sr-only" for="month-filter">접수월</label>
+              <select id="month-filter"><option value="">전체 접수월</option></select>
+              <label class="sr-only" for="status-filter">처리 상태</label>
+              <select id="status-filter">
+                <option value="">전체 상태</option>
+                <option value="received">접수완료</option>
+                <option value="reviewing">답변중</option>
+                <option value="answered">답변완료</option>
+              </select>
+            </div>
+          </div>
+          <p class="panel-desc">의견 원문과 답변은 목록에 공개되지 않습니다.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="status-table">
+            <thead><tr><th scope="col">분류</th><th scope="col">접수일</th><th scope="col">처리 상태</th></tr></thead>
+            <tbody id="member-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel lookup" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">내 답변 확인</h2>
+        <p class="panel-desc">접수할 때 받은 확인 코드를 입력해 주세요.</p>
+        <form id="lookup-form" autocomplete="off">
+          <label for="lookup-code">확인 코드
+            <input id="lookup-code" type="text" placeholder="예: 8AF2-40E1-D9BC" spellcheck="false" autocapitalize="characters" maxlength="30" required>
+          </label>
+          <button class="button" type="submit">답변 조회</button>
+        </form>
+        <div id="lookup-result" class="lookup-result" role="status"></div>
+      </section>
+    </div>
+
+    <section class="work-area panel" id="leader-area" aria-labelledby="leader-list-title" hidden>
+      <div class="panel-head">
+        <h2 id="leader-list-title" tabindex="-1">그룹장 답변 관리</h2>
+        <p class="panel-desc">가상 의견을 열어 원문을 확인한 뒤 답변을 작성해 보세요.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="status-table">
+          <thead><tr><th scope="col">분류</th><th scope="col">접수일</th><th scope="col">처리 상태</th><th scope="col">검토·답변</th></tr></thead>
+          <tbody id="leader-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel monthly" aria-labelledby="monthly-title">
+      <div class="panel-head">
+        <h2 id="monthly-title">월별·누적 집계</h2>
+        <p class="panel-desc">접수는 접수한 달, 답변완료는 답변을 저장한 달에 집계합니다.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">기준 월</th><th scope="col">접수</th><th scope="col">답변완료</th><th scope="col">누적 접수</th><th scope="col">누적 답변완료</th></tr></thead>
+          <tbody id="monthly-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="compose-dialog" aria-labelledby="compose-title">
+    <button class="dialog-close" type="button" aria-label="닫기">×</button>
+    <h2 id="compose-title">의견 남기기</h2>
+    <form id="compose-form" class="dialog-form" method="dialog" autocomplete="off">
+      <p class="hint">시연용 가상 의견을 작성해 주세요.</p>
+      <label for="category">분류
+        <select id="category" autofocus required><option value="">분류를 선택해 주세요</option></select>
+      </label>
+      <label for="opinion">의견
+        <textarea id="opinion" maxlength="1200" required placeholder="가상 의견을 입력해 주세요"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button class="button" type="submit">의견 접수</button>
+      </div>
+    </form>
+    <div class="receipt" id="receipt" hidden>
+      <p class="hint">아래 확인 코드로 이 탭에서 내 답변을 조회할 수 있습니다.</p>
+      <label for="receipt-code">확인 코드</label>
+      <div class="receipt-code">
+        <input id="receipt-code" type="text" readonly autocomplete="off">
+        <button class="button secondary" id="copy-code" type="button">코드 복사</button>
+      </div>
+      <p class="hint" id="copy-result" role="status"></p>
+      <div class="dialog-actions">
+        <button class="button" id="receipt-done" type="button">확인</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <button class="dialog-close" type="button" aria-label="닫기">×</button>
+    <h2 id="review-title">의견 검토</h2>
+    <div class="record-meta">
+      <strong id="review-category"></strong>
+      <span class="date" id="review-date"></span>
+      <span id="review-status"></span>
+    </div>
+    <div class="record-body">
+      <h3>의견 원문</h3>
+      <p id="review-opinion" class="message-text"></p>
+    </div>
+    <div class="dialog-actions" id="start-review-area">
+      <button class="button" id="start-review" type="button">답변중으로 변경</button>
+    </div>
+    <form id="reply-form" class="dialog-form" method="dialog" autocomplete="off" hidden>
+      <label for="reply">답변
+        <textarea id="reply" maxlength="1200" required placeholder="제출자에게 전달할 가상 답변을 입력해 주세요"></textarea>
+      </label>
+      <div class="dialog-actions"><button class="button" type="submit">답변 저장</button></div>
+    </form>
+    <div id="saved-reply" class="record-body" hidden>
+      <h3>저장된 답변</h3>
+      <p id="reply-date" class="date"></p>
+      <p id="reply-text" class="message-text"></p>
+    </div>
+  </dialog>
+
+  <script type="module">
+    const categories = [
+      '칭찬·감사',
+      '업무 고충·지원 요청',
+      '업무 방식·절차 개선',
+      '조직문화·소통 제안',
+      '그룹장님께 직접 전하는 말',
+    ];
+    const statusNames = { received: '접수완료', reviewing: '답변중', answered: '답변완료' };
+    const dayFormatter = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    });
+    const numberFormatter = new Intl.NumberFormat('ko-KR');
+    const get = (id) => document.getElementById(id);
+    const compose = get('compose-dialog');
+    const composeForm = get('compose-form');
+    const lookupForm = get('lookup-form');
+    const review = get('review-dialog');
+    const replyForm = get('reply-form');
+    const records = [];
+    let selectedRecord = null;
+
+    function currentDate() {
+      const { year, month, day } = Object.fromEntries(
+        dayFormatter.formatToParts(new Date()).map(({ type, value }) => [type, value]),
+      );
+      return [year, month, day].join('-');
+    }
+
+    function sampleDate(monthsAgo, day) {
+      const [year, month, today] = currentDate().split('-').map(Number);
+      const date = monthsAgo === 0 ? Math.min(day, today) : day;
+      return new Date(Date.UTC(year, month - 1 - monthsAgo, date)).toISOString().slice(0, 10);
+    }
+
+    function koreanMonth(monthKey) {
+      const [year, month] = monthKey.split('-');
+      return year + '년 ' + Number(month) + '월';
+    }
+
+    function confirmationCode() {
+      let code;
+      do {
+        const values = crypto.getRandomValues(new Uint16Array(3));
+        code = Array.from(values, (value) => value.toString(16).padStart(4, '0')).join('-').toUpperCase();
+      } while (records.some((record) => record.code === code));
+      return code;
+    }
+
+    function seed(category, receivedAt, status, opinion, reply = '', completedAt = null) {
+      records.push({ code: confirmationCode(), category, receivedAt, status, opinion, reply, completedAt });
+    }
+
+    function loadExamples() {
+      seed(categories[2], sampleDate(0, 6), 'received', '가상 의견입니다. 현장 점검 양식을 부서별로 찾기 쉽게 한곳에 모아 주세요.');
+      seed(categories[1], sampleDate(0, 5), 'reviewing', '가상 의견입니다. 신규 구성원이 첫 점검에 동행할 수 있도록 일정을 공유해 주세요.');
+      seed(categories[0], sampleDate(0, 4), 'answered', '가상 의견입니다. 공동 점검에 필요한 자료를 미리 공유해 주셔서 감사합니다.', '의견 감사합니다. 다음 점검에서도 준비 자료를 미리 공유하겠습니다.', sampleDate(0, 5));
+      seed(categories[3], sampleDate(0, 2), 'received', '가상 의견입니다. 월간 회의에서 교대로 업무 사례를 소개하면 좋겠습니다.');
+      seed(categories[4], sampleDate(1, 26), 'answered', '가상 의견입니다. 다음 달 초에 그룹 단위로 현장 의견을 듣는 시간을 잡아 주세요.', '다음 월간 회의에 현장 의견을 듣는 시간을 마련하겠습니다.', sampleDate(0, 3));
+      seed(categories[2], sampleDate(1, 19), 'answered', '가상 의견입니다. 자주 묻는 절차를 한 페이지에 정리해 주세요.', '반복 문의가 많은 절차부터 정리해 공유하겠습니다.', sampleDate(1, 22));
+      seed(categories[1], sampleDate(1, 13), 'reviewing', '가상 의견입니다. 업무 요청을 전달할 때 필요한 정보가 정리된 양식이 있으면 좋겠습니다.');
+      seed(categories[0], sampleDate(2, 18), 'answered', '가상 의견입니다. 팀 간 요청에 빠르게 답해 주셔서 감사합니다.', '업무에 도움이 되어 다행입니다. 의견을 남겨 주셔서 감사합니다.', sampleDate(2, 20));
+      seed(categories[3], sampleDate(2, 9), 'answered', '가상 의견입니다. 각 팀에서 자주 쓰는 약어를 모아 공유해 주세요.', '팀별 약어를 모아 공용 자료에 정리하겠습니다.', sampleDate(1, 2));
+    }
+
+    function summarize(currentMonth) {
+      const months = new Map([[currentMonth, { received: 0, answered: 0 }]]);
+      function count(date, event) {
+        const month = date.slice(0, 7);
+        if (!months.has(month)) months.set(month, { received: 0, answered: 0 });
+        months.get(month)[event] += 1;
+      }
+      for (const record of records) {
+        count(record.receivedAt, 'received');
+        if (record.completedAt) count(record.completedAt, 'answered');
+      }
+      let totalReceived = 0;
+      let totalAnswered = 0;
+      const rows = [...months.keys()].sort().map((month) => {
+        const { received, answered } = months.get(month);
+        totalReceived += received;
+        totalAnswered += answered;
+        return { month, received, answered, totalReceived, totalAnswered };
+      }).reverse();
+      return { rows, current: months.get(currentMonth), totalReceived, totalAnswered };
+    }
+
+    function renderStats(summary, month) {
+      get('current-month').textContent = koreanMonth(month) + ' 기준';
+      const metrics = {
+        'stat-received': summary.current.received,
+        'stat-reviewing': records.filter(({ status }) => status === 'reviewing').length,
+        'stat-answered': summary.current.answered,
+        'stat-total': summary.totalReceived,
+        'stat-total-answered': summary.totalAnswered,
+      };
+      for (const [id, value] of Object.entries(metrics)) {
+        get(id).textContent = numberFormatter.format(value);
+      }
+
+      const body = get('monthly-rows');
+      body.replaceChildren();
+      for (const entry of summary.rows) {
+        const row = body.insertRow();
+        row.insertCell().textContent = koreanMonth(entry.month);
+        for (const value of [entry.received, entry.answered, entry.totalReceived, entry.totalAnswered]) {
+          row.insertCell().textContent = numberFormatter.format(value) + '건';
+        }
+      }
+    }
+
+    function statusBadge(status) {
+      const badge = document.createElement('span');
+      badge.className = 'status ' + status;
+      badge.textContent = statusNames[status];
+      return badge;
+    }
+
+    function addRecordRow(body, record) {
+      const row = body.insertRow();
+      row.insertCell().textContent = record.category;
+      const date = row.insertCell();
+      date.className = 'date';
+      date.textContent = record.receivedAt;
+      row.insertCell().append(statusBadge(record.status));
+      return row;
+    }
+
+    function renderMemberRows() {
+      const month = get('month-filter').value;
+      const status = get('status-filter').value;
+      const visible = records.filter((record) =>
+        (!month || record.receivedAt.startsWith(month)) && (!status || record.status === status),
+      );
+      const body = get('member-rows');
+      body.replaceChildren();
+      for (const record of visible) addRecordRow(body, record);
+      if (visible.length === 0) {
+        const cell = body.insertRow().insertCell();
+        cell.colSpan = 3;
+        cell.className = 'empty';
+        cell.textContent = '해당 조건의 의견이 없습니다.';
+      }
+    }
+
+    function renderLeaderRows() {
+      const body = get('leader-rows');
+      body.replaceChildren();
+      for (const record of records) {
+        const row = addRecordRow(body, record);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'button secondary small';
+        button.textContent = '의견 열기';
+        button.addEventListener('click', () => openReview(record));
+        row.insertCell().append(button);
+      }
+    }
+
+    function render() {
+      const month = currentDate().slice(0, 7);
+      renderStats(summarize(month), month);
+      const monthFilter = get('month-filter');
+      const previous = monthFilter.value;
+      const receiptMonths = [...new Set(records.map(({ receivedAt }) => receivedAt.slice(0, 7)))].sort().reverse();
+      monthFilter.replaceChildren(new Option('전체 접수월', ''));
+      for (const key of receiptMonths) monthFilter.add(new Option(koreanMonth(key), key));
+      monthFilter.value = receiptMonths.includes(previous) ? previous : '';
+
+      renderMemberRows();
+      if (!get('leader-area').hidden) renderLeaderRows();
+    }
+
+    function switchView(leader) {
+      get('member-area').hidden = leader;
+      get('leader-area').hidden = !leader;
+      get('open-compose').hidden = leader;
+      get('member-view').setAttribute('aria-pressed', String(!leader));
+      get('leader-view').setAttribute('aria-pressed', String(leader));
+      lookupForm.reset();
+      get('lookup-result').replaceChildren();
+      if (leader) {
+        renderLeaderRows();
+      } else {
+        get('leader-rows').replaceChildren();
+      }
+      const heading = get(leader ? 'leader-list-title' : 'member-list-title');
+      heading.focus({ preventScroll: true });
+      heading.closest('.work-area').scrollIntoView({ block: 'start' });
+    }
+
+    function opinionValue(field, message) {
+      const value = field.value.trim();
+      if (!value) {
+        field.setCustomValidity(message);
+        field.reportValidity();
+      }
+      return value;
+    }
+
+    function saveOpinion(event) {
+      event.preventDefault();
+      const category = get('category').value;
+      const opinion = opinionValue(get('opinion'), '가상 의견을 입력해 주세요.');
+      if (!opinion || !categories.includes(category)) return;
+      const code = confirmationCode();
+      records.unshift({ code, category, opinion, receivedAt: currentDate(), status: 'received', reply: '', completedAt: null });
+      get('month-filter').value = '';
+      get('status-filter').value = '';
+      render();
+      composeForm.reset();
+      composeForm.hidden = true;
+      get('compose-title').textContent = '접수완료';
+      get('receipt-code').value = code;
+      get('receipt').hidden = false;
+      get('receipt-code').focus();
+    }
+
+    async function copyConfirmation() {
+      const field = get('receipt-code');
+      const code = field.value;
+      let copied = false;
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch {
+        // A local file or HTTP host may require selection instead.
+      }
+      if (!compose.open || field.value !== code) return;
+      if (!copied) {
+        field.select();
+        copied = document.execCommand('copy');
+      }
+      get('copy-result').textContent = copied ? '확인 코드를 복사했습니다.' : '선택한 코드를 복사해 주세요.';
+    }
+
+    function lookup(event) {
+      event.preventDefault();
+      const code = get('lookup-code').value.replace(/[\s-]+/g, '').toUpperCase();
+      const record = records.find((entry) => entry.code.replaceAll('-', '') === code);
+      const result = get('lookup-result');
+      result.replaceChildren();
+      const message = document.createElement('p');
+      if (!record) {
+        message.className = 'lookup-error';
+        message.textContent = '확인 코드와 일치하는 접수가 없습니다.';
+        result.append(message);
+        return;
+      }
+      const details = document.createElement('p');
+      details.className = 'date';
+      details.textContent = record.category + ' · ' + record.receivedAt;
+      result.append(statusBadge(record.status), details, message);
+      if (record.status === 'answered') {
+        const label = document.createElement('p');
+        label.className = 'hint';
+        label.textContent = '그룹장 답변 · ' + record.completedAt;
+        result.insertBefore(label, message);
+        message.className = 'message-text';
+        message.textContent = record.reply;
+      } else {
+        message.textContent = '답변이 완료되면 이 코드로 다시 확인할 수 있습니다.';
+      }
+    }
+
+    function renderReview() {
+      const record = selectedRecord;
+      get('review-category').textContent = record.category;
+      get('review-date').textContent = record.receivedAt;
+      get('review-status').replaceChildren(statusBadge(record.status));
+      get('review-opinion').textContent = record.opinion;
+      get('start-review-area').hidden = record.status !== 'received';
+      replyForm.hidden = record.status !== 'reviewing';
+      get('saved-reply').hidden = record.status !== 'answered';
+      get('reply-date').textContent = record.completedAt ?? '';
+      get('reply-text').textContent = record.reply;
+    }
+
+    function openReview(record) {
+      selectedRecord = record;
+      renderReview();
+      review.showModal();
+    }
+
+    function startReview() {
+      if (selectedRecord?.status !== 'received') return;
+      selectedRecord.status = 'reviewing';
+      renderReview();
+      render();
+      get('reply').focus();
+    }
+
+    function saveReply(event) {
+      event.preventDefault();
+      if (selectedRecord?.status !== 'reviewing') return;
+      const reply = opinionValue(get('reply'), '가상 답변을 입력해 주세요.');
+      if (!reply) return;
+      selectedRecord.reply = reply;
+      selectedRecord.completedAt = currentDate();
+      selectedRecord.status = 'answered';
+      replyForm.reset();
+      renderReview();
+      render();
+      review.querySelector('.dialog-close').focus();
+    }
+
+    for (const category of categories) get('category').add(new Option(category, category));
+    for (const field of [get('opinion'), get('reply')]) {
+      field.addEventListener('input', () => field.setCustomValidity(''));
+    }
+    for (const dialog of [compose, review]) {
+      dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    }
+    get('member-view').addEventListener('click', () => switchView(false));
+    get('leader-view').addEventListener('click', () => switchView(true));
+    get('month-filter').addEventListener('change', renderMemberRows);
+    get('status-filter').addEventListener('change', renderMemberRows);
+    get('open-compose').addEventListener('click', () => compose.showModal());
+    composeForm.addEventListener('submit', saveOpinion);
+    get('copy-code').addEventListener('click', copyConfirmation);
+    get('receipt-done').addEventListener('click', () => compose.close());
+    compose.addEventListener('close', () => {
+      composeForm.reset();
+      get('opinion').setCustomValidity('');
+      composeForm.hidden = false;
+      get('compose-title').textContent = '의견 남기기';
+      get('receipt').hidden = true;
+      get('receipt-code').value = '';
+      get('copy-result').textContent = '';
+    });
+    review.addEventListener('close', () => {
+      const action = records.indexOf(selectedRecord);
+      selectedRecord = null;
+      for (const id of ['review-category', 'review-date', 'review-status', 'review-opinion', 'reply-date', 'reply-text']) {
+        get(id).replaceChildren();
+      }
+      replyForm.reset();
+      get('reply').setCustomValidity('');
+      get('leader-rows').querySelectorAll('button')[action]?.focus();
+    });
+    lookupForm.addEventListener('submit', lookup);
+    get('lookup-code').addEventListener('input', () => get('lookup-result').replaceChildren());
+    get('start-review').addEventListener('click', startReview);
+    replyForm.addEventListener('submit', saveReply);
+
+    for (const form of [composeForm, lookupForm, replyForm]) form.reset();
+    get('status-filter').value = '';
+    get('month-filter').value = '';
+    loadExamples();
+    render();
+  </script>
+</body>
+</html>
